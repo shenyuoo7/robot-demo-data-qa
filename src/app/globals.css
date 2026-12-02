@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* ── Design tokens ────────────────────────────────────────────────
+   Surfaces, text and lines follow the Hub (moon-landing): Tailwind's gray
+   scale, white pages in light mode and gray-950 / gray-925 / gray-850 in
+   dark. <html class="dark"> selects the dark set; see utils/theme.ts. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface-0: #ffffff; /* chrome: tab bar, sidebar, inset boxes */
+  --surface-1: #f9fafb; /* gray-50: cards */
+  --surface-2: #f3f4f6; /* gray-100 */
+
+  --fg: #111827; /* gray-900 */
+  --fg-soft: #374151; /* gray-700 */
+  --fg-muted: #6b7280; /* gray-500 */
+  --fg-faint: #9ca3af; /* gray-400 */
+
+  --line: #e5e7eb; /* gray-200 */
+  --line-subtle: #f3f4f6; /* gray-100 */
+  --line-strong: #d1d5db; /* gray-300 */
+
+  /* Hover / control fills that sit on top of any surface. */
+  --fill: rgba(17, 24, 39, 0.04);
+  --fill-strong: rgba(17, 24, 39, 0.08);
+
+  /* single accent: LeRobot orange (the logo's #ff9d00). Rose is reserved
+     for flagged episodes. */
+  --accent: #ff9d00;
+  --accent-soft: rgba(255, 157, 0, 0.16);
+  --accent-ring: rgba(255, 157, 0, 0.5);
+  --accent-fg: #a86200; /* accent as text: 4.8:1 on white, same hue */
+  --flag-fg: #be123c; /* flagged-episode text: rose-700 */
+
+  --radius: 6px;
+
+  /* Playback position, wherever it is drawn (chart cursor, annotation
+     timeline). Neutral, so it never reads as a series, a role or a flag. */
+  --playhead: #111827;
+  --playhead-glow: rgba(17, 24, 39, 0.3);
+
+  --chart-grid: #e5e7eb;
+  --chart-axis: #9ca3af;
+
+  /* Chart series, used in this order and never cycled past the eighth. The order is what keeps
+     neighbours apart under colour-vision deficiency; both themes pass the separation checks on
+     --bg and --surface-1 (aqua, yellow and magenta sit under 3:1 on light surfaces, so a chart
+     that uses them carries a legend or labels). */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+
+  /* Verdicts (smooth / moderate / jerky): a fill for marks and a text colour with readable
+     contrast on each theme. Always beside the word it colours, never the only signal, and never
+     used as a series colour. */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+  --good-fg: #15803d; /* green-700 */
+  --warning-fg: #a16207; /* yellow-700 */
+  --critical-fg: #b91c1c; /* red-700 */
+
+  --scrollbar: rgba(17, 24, 39, 0.14);
+  --scrollbar-hover: rgba(17, 24, 39, 0.24);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --bg: #0b0f19; /* gray-950 */
+  --surface-0: #0b0f19;
+  --surface-1: #101623; /* gray-925 */
+  --surface-2: #141c2e; /* gray-850 */
+
+  --fg: #e5e7eb; /* gray-200 */
+  --fg-soft: #d1d5db; /* gray-300 */
+  --fg-muted: #9ca3af; /* gray-400 */
+  --fg-faint: #6b7280; /* gray-500 */
+
+  --line: #1f2937; /* gray-800 */
+  --line-subtle: #141c2e; /* gray-850 */
+  --line-strong: #374151; /* gray-700 */
+
+  --fill: rgba(255, 255, 255, 0.05);
+  --fill-strong: rgba(255, 255, 255, 0.1);
+
+  --accent-fg: #ffb13d; /* lighter LeRobot orange */
+  --flag-fg: #fda4af; /* rose-300 */
+
+  --playhead: #f1f5f9;
+  --playhead-glow: rgba(241, 245, 249, 0.45);
+
+  --chart-grid: #1f2937;
+  --chart-axis: #4b5563;
+
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+
+  --good-fg: #4ade80; /* green-400 */
+  --warning-fg: #facc15; /* yellow-400 */
+  --critical-fg: #f87171; /* red-400 */
+
+  --scrollbar: rgba(255, 255, 255, 0.06);
+  --scrollbar-hover: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-accent: var(--accent);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-line: var(--line);
+  --color-line-subtle: var(--line-subtle);
+  --color-line-strong: var(--line-strong);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-flag-fg: var(--flag-fg);
+  --color-good-fg: var(--good-fg);
+  --color-warning-fg: var(--warning-fg);
+  --color-critical-fg: var(--critical-fg);
+  --font-sans:
+    var(--font-source-sans), "Source Sans Pro", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings:
+    "cv11" 1,
+    "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Numeric readouts always use tabular figures so rows don't jitter. */
+.tabular,
+[data-tabular] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Semantic helpers ────────────────────────────────────────────── */
+/* In the components layer, like .btn: unlayered, their near-transparent
+   fill beat any bg-* utility on the same element, so menus and the playback
+   bar meant to sit on an opaque surface came out see-through. */
+@layer components {
+  .panel {
+    @apply rounded-md border border-line-subtle bg-fill;
+  }
+  .panel-raised {
+    @apply rounded-md border border-line bg-fill;
+  }
+}
+
+/* Buttons. In the components layer so a utility on the element (a size, a
+   width) still wins. Toggles add .btn-active (cyan) or, for flag filters and
+   flag actions, .btn-flagged (orange is reserved for flagged episodes). */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-fill px-2.5 py-1 text-xs text-fg-soft transition-colors hover:bg-fill-strong hover:text-fg disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-fill;
+  }
+  .btn-active {
+    @apply border-accent/40 bg-accent/15 text-accent-fg hover:bg-accent/20 hover:text-accent-fg;
+  }
+  .btn-flagged {
+    @apply border-rose-500/30 bg-rose-500/15 text-flag-fg hover:bg-rose-500/20 hover:text-flag-fg;
+  }
+  .btn-primary {
+    @apply border-accent/30 bg-accent/10 text-accent-fg hover:bg-accent/15 hover:text-accent-fg;
+  }
+}
+
+/* Scrollbar: thin, subtle, matches the surface palette. */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-hover);
+  background-clip: padding-box;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s ease-out forwards;
+}
+
+/* Late entry — used for elements that should arrive after the hero stack
+   has settled, so they read as a quiet afterthought rather than another
+   simultaneous CTA. `both` fill mode keeps the element invisible during
+   the delay so it doesn't briefly flash with the parent's animation. */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-late {
+  animation: fadeIn 0.45s ease-out 0.55s both;
+}
+
+/* Pop animation for dropdowns — anchors at top-right and scales up
+   slightly while fading in. Short enough (140ms) to feel snappy. */
+@keyframes menuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-menu-pop {
+  animation: menuPop 0.14s ease-out forwards;
+  transform-origin: top right;
+}

@@ -2,25 +2,21 @@
 
 面向训练前的数据筛查，从示教分片中按回合检查缺帧、重号、时间倒退和采样偏差。结果保留文件标识、回合号及问题帧，数据人员可据此回查具体一次采集。
 
-**[查看核心源码 · `episode_qa.py`](episode_qa.py)**
+## 系统源码
 
-[test_portfolio.py](test_portfolio.py)
+系统采用 [lerobot-dataset-visualizer](https://github.com/huggingface/lerobot-dataset-visualizer/tree/b9b92eebae6171088f719fab0d97becfcbb40bee) 的源码快照，点击下列目录或文件即可查看实现。
 
-## 快速运行
+- [数据服务](backend)
+- [回合与帧浏览界面](src)
+- [容器构建](Dockerfile)
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+[原工程构建与运行说明](README.upstream.md)
 
-```sh
-python -m pip install pyarrow
-python -B -m unittest discover -s . -v
-```
+## 本仓库扩展
 
-## 验证范围
+**[查看核心源码 · `episode_qa.py`](project-extensions/robot-demo-data-qa/episode_qa.py)**
 
-以每秒 10 帧检查合成记录，第 3 回合缺少帧号 1，帧号 2 的记录时间为 0.3 秒，比预期晚 0.1 秒。另读回含两个行组的合成 Parquet 分片。
+[扩展说明、输入样例及运行步骤](project-extensions/robot-demo-data-qa/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/robot-demo-data-qa`。
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+原工程的 GitHub Actions 配置保存在 `.github/upstream-workflows/`，可在本地查阅。
 
-## 接口与来源
-
-接口或数据格式参考 lerobot-dataset-visualizer。[来源与对应版本](UPSTREAM.md)
