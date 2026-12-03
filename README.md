@@ -20,8 +20,4 @@ python -B -m unittest discover -s . -v
 
 - [查看核心源码 · episode_qa.py](project-extensions/robot-demo-data-qa/episode_qa.py)
 - [数据服务](backend) · [回合与帧浏览界面](src) · [容器构建](Dockerfile)
-- [接口、输入格式与示例](project-extensions/robot-demo-data-qa/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-LeRobot Dataset Visualizer 提供示教数据读取与帧浏览。 [LeRobot Dataset Visualizer 固定版本](https://github.com/huggingface/lerobot-dataset-visualizer/tree/b9b92eebae6171088f719fab0d97becfcbb40bee) · [构建文档](README.upstream.md) · [许可说明](LICENSE)
+- [接口、输入格式与示例](project-extensions/robot-demo-data-qa/IMPLEMENTATION.md) · [LeRobot Dataset Visualizer 工程文档](README.upstream.md)
